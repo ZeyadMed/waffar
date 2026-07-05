@@ -12,37 +12,51 @@ class ProfileScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Scaffold(
-        backgroundColor: Colors.grey.shade100,
-        body: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              AppBarCustom(isLogoEnabled: false),
-              const Gap(12),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 12),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    _SettingsSection(),
-                    const Gap(12),
-                    _ProfileCard(),
-                    const Gap(8),
-                    _SecurityNote(),
-                    const Gap(12),
-                    _QuickActionsGrid(),
-                    const Gap(12),
-                    _PendingOrderBanner(),
-                    const Gap(12),
-                    _SocialMediaSection(),
-                    const Gap(20),
-                  ],
-                ),
+    return Scaffold(
+      backgroundColor: Colors.grey.shade100,
+      body: SafeArea(
+        child: CustomScrollView(
+          slivers: [
+            SliverAppBar(
+              floating: true,
+              snap: true,
+              pinned: false,
+              primary: false,
+              automaticallyImplyLeading: false,
+              toolbarHeight: 64,
+              backgroundColor: Colors.transparent,
+              elevation: 0,
+              flexibleSpace: AppBarCustom(isLogoEnabled: false),
+            ),
+            SliverToBoxAdapter(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const Gap(12),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        _SettingsSection(),
+                        const Gap(12),
+                        _ProfileCard(),
+                        const Gap(8),
+                        _SecurityNote(),
+                        const Gap(12),
+                        _QuickActionsGrid(),
+                        const Gap(12),
+                        _PendingOrderBanner(),
+                        const Gap(12),
+                        _SocialMediaSection(),
+                        const Gap(20),
+                      ],
+                    ),
+                  ),
+                ],
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );

@@ -16,34 +16,48 @@ class OrderDetailsScreen extends StatelessWidget {
     const orderNumber = '#9877658980795896758';
     const orderDate = '29 مايو 2026 - 10:30 م';
 
-    return SafeArea(
-      child: Scaffold(
-        backgroundColor: Colors.grey.shade100,
-        body: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const CartSearchBar(),
-              const Gap(16),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    _OrderInfoCard(
-                      orderNumber: orderNumber,
-                      orderDate: orderDate,
+    return Scaffold(
+      backgroundColor: Colors.grey.shade100,
+      body: SafeArea(
+        child: CustomScrollView(
+          slivers: [
+            SliverAppBar(
+              floating: true,
+              snap: true,
+              pinned: false,
+              primary: false,
+              automaticallyImplyLeading: false,
+              toolbarHeight: 64,
+              backgroundColor: Colors.transparent,
+              elevation: 0,
+              flexibleSpace: const CartSearchBar(),
+            ),
+            SliverToBoxAdapter(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Gap(16),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        _OrderInfoCard(
+                          orderNumber: orderNumber,
+                          orderDate: orderDate,
+                        ),
+                        const Gap(16),
+                        _ProductsSection(),
+                        const Gap(16),
+                        _OrderTotalRow(),
+                        const Gap(30),
+                      ],
                     ),
-                    const Gap(16),
-                    _ProductsSection(),
-                    const Gap(16),
-                    _OrderTotalRow(),
-                    const Gap(30),
-                  ],
-                ),
+                  ),
+                ],
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );

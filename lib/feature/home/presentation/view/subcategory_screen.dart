@@ -39,37 +39,51 @@ class _SubcategoryScreenState extends State<SubcategoryScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Scaffold(
-        body: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              AppBarCustom(isLogoEnabled: false),
-              fillterMethod(),
-              subcategoryMethod(),
-              Gap(10),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                child: LocalizedLabel(
-                  text: "best_sellers",
-                  style: TextStyles.blackBold16.copyWith(fontSize: 20),
-                ),
+    return Scaffold(
+      body: SafeArea(
+        child: CustomScrollView(
+          slivers: [
+            SliverAppBar(
+              floating: true,
+              snap: true,
+              pinned: false,
+              primary: false,
+              automaticallyImplyLeading: false,
+              toolbarHeight: 64,
+              backgroundColor: Colors.transparent,
+              elevation: 0,
+              flexibleSpace: AppBarCustom(isLogoEnabled: false),
+            ),
+            SliverToBoxAdapter(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  fillterMethod(),
+                  subcategoryMethod(),
+                  Gap(10),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                    child: LocalizedLabel(
+                      text: "best_sellers",
+                      style: TextStyles.blackBold16.copyWith(fontSize: 20),
+                    ),
+                  ),
+                  Gap(10),
+                  bestSellerMethod(),
+                  Gap(10),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                    child: LocalizedLabel(
+                      text: "new_arrivals",
+                      style: TextStyles.blackBold16.copyWith(fontSize: 20),
+                    ),
+                  ),
+                  Gap(10),
+                  newArrivalsMethod(),
+                ],
               ),
-              Gap(10),
-              bestSellerMethod(),
-              Gap(10),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                child: LocalizedLabel(
-                  text: "new_arrivals",
-                  style: TextStyles.blackBold16.copyWith(fontSize: 20),
-                ),
-              ),
-              Gap(10),
-              newArrivalsMethod(),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );

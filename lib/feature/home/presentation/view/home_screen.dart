@@ -27,62 +27,76 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Scaffold(
-        body: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              AppBarCustom(isLogoEnabled: true),
-              Padding(
-                padding: const EdgeInsets.only(left: 5.0, right: 5.0),
-                child: CarouselSliderWidget(
-                  height: context.screenHeight * 0.25,
-                  autoPlay: true,
-                  autoPlayInterval: const Duration(seconds: 3),
-                  widgets: [
-                    FlexibleImage(source: Assets.assetsImagesBanners1),
-                    FlexibleImage(source: Assets.assetsImagesBanners1),
-                    FlexibleImage(source: Assets.assetsImagesBanners1),
-                  ],
-                ),
+    return Scaffold(
+      body: SafeArea(
+        child: CustomScrollView(
+          slivers: [
+            SliverAppBar(
+              floating: true,
+              snap: true,
+              pinned: false,
+              primary: false,
+              automaticallyImplyLeading: false,
+              toolbarHeight: 64,
+              backgroundColor: Colors.transparent,
+              elevation: 0,
+              flexibleSpace: AppBarCustom(isLogoEnabled: true),
+            ),
+            SliverToBoxAdapter(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.only(left: 5.0, right: 5.0),
+                    child: CarouselSliderWidget(
+                      height: context.screenHeight * 0.25,
+                      autoPlay: true,
+                      autoPlayInterval: const Duration(seconds: 3),
+                      widgets: [
+                        FlexibleImage(source: Assets.assetsImagesBanners1),
+                        FlexibleImage(source: Assets.assetsImagesBanners1),
+                        FlexibleImage(source: Assets.assetsImagesBanners1),
+                      ],
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.only(left: 5.0, right: 5.0),
+                    child: FlexibleImage(
+                      source: Assets.assetsImagesBanner2,
+                      width: double.infinity,
+                      fit: BoxFit.contain,
+                      height: context.screenHeight * 0.15,
+                    ),
+                  ),
+                  CategoryGridWidget(items: categories),
+                  const Gap(20),
+                  const HomeCategoryScrollWidget(),
+                  const Gap(20),
+                  Padding(
+                    padding: const EdgeInsets.only(left: 5.0, right: 5.0),
+                    child: LocalizedLabel(
+                      text: "categories_everyone_searching",
+                      style: TextStyles.blackBold20,
+                    ),
+                  ),
+                  const Gap(15),
+                  const HomeEveryoneSearchingWidget(),
+                  const Gap(20),
+                  Padding(
+                    padding: const EdgeInsets.only(left: 5.0, right: 5.0),
+                    child: LocalizedLabel(
+                      text: "featured_products",
+                      style: TextStyles.blackBold20,
+                    ),
+                  ),
+                  const Gap(15),
+                  const HomeFeaturedProductsWidget(),
+                  const Gap(20),
+                  const HomePersonalCareSectionWidget(),
+                ],
               ),
-              Padding(
-                padding: const EdgeInsets.only(left: 5.0, right: 5.0),
-                child: FlexibleImage(
-                  source: Assets.assetsImagesBanner2,
-                  width: double.infinity,
-                  fit: BoxFit.contain,
-                  height: context.screenHeight * 0.15,
-                ),
-              ),
-              CategoryGridWidget(items: categories),
-              const Gap(20),
-              const HomeCategoryScrollWidget(),
-              const Gap(20),
-              Padding(
-                padding: const EdgeInsets.only(left: 5.0, right: 5.0),
-                child: LocalizedLabel(
-                  text: "categories_everyone_searching",
-                  style: TextStyles.blackBold20,
-                ),
-              ),
-              const Gap(15),
-              const HomeEveryoneSearchingWidget(),
-              const Gap(20),
-              Padding(
-                padding: const EdgeInsets.only(left: 5.0, right: 5.0),
-                child: LocalizedLabel(
-                  text: "featured_products",
-                  style: TextStyles.blackBold20,
-                ),
-              ),
-              const Gap(15),
-              const HomeFeaturedProductsWidget(),
-              const Gap(20),
-              const HomePersonalCareSectionWidget(),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );

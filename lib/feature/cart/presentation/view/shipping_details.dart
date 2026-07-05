@@ -50,75 +50,90 @@ class _ShippingDetailsState extends State<ShippingDetails> {
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Scaffold(
-        backgroundColor: Colors.grey.shade100,
-        body: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const CartSearchBar(),
-              const Gap(16),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    LocalizedLabel(
-                      text: 'shipping_details',
-                      style: TextStyles.blackBold16.copyWith(fontSize: 18),
-                    ),
-                    const Gap(16),
-                    _ShippingFormSection(
-                      nameController: _nameController,
-                      phoneController: _phoneController,
-                      backupPhoneController: _backupPhoneController,
-                      cityController: _cityController,
-                      regionController: _regionController,
-                      addressController: _addressController,
-                      emailController: _emailController,
-                      noteController: _noteController,
-                      showBackupPhone: _showBackupPhone,
-                      showNote: _showNote,
-                      onShowBackupPhone: () =>
-                          setState(() => _showBackupPhone = true),
-                      onShowNote: () => setState(() => _showNote = true),
-                      onPhoneChanged: (PhoneNumber phone) {},
-                      onBackupPhoneChanged: (PhoneNumber phone) {},
-                    ),
-                    const Gap(24),
-                    LocalizedLabel(
-                      text: 'choose_payment_method',
-                      style: TextStyles.blackBold16.copyWith(fontSize: 18),
-                    ),
-                    const Gap(12),
-                    _PaymentMethodSection(
-                      selectedMethod: _selectedPaymentMethod,
-                      onMethodChanged: (val) =>
-                          setState(() => _selectedPaymentMethod = val),
-                    ),
-                    const Gap(24),
-                    _CompleteOrderButton(
-                      onTap: () => context.push(AppRouter.orderConfirmedScreen),
-                    ),
-                    const Gap(12),
-                    Center(
-                      child: GestureDetector(
-                        onTap: () => _OrderDetailsBottomSheet.show(context),
-                        child: LocalizedLabel(
-                          text: 'details',
-                          style: TextStyles.darkBold16.copyWith(
-                            color: AppColors.primaryColor,
+    return Scaffold(
+      backgroundColor: Colors.grey.shade100,
+      body: SafeArea(
+        child: CustomScrollView(
+          slivers: [
+            SliverAppBar(
+              floating: true,
+              snap: true,
+              pinned: false,
+              primary: false,
+              automaticallyImplyLeading: false,
+              toolbarHeight: 64,
+              backgroundColor: Colors.transparent,
+              elevation: 0,
+              flexibleSpace: const CartSearchBar(),
+            ),
+            SliverToBoxAdapter(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Gap(16),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        LocalizedLabel(
+                          text: 'shipping_details',
+                          style: TextStyles.blackBold16.copyWith(fontSize: 18),
+                        ),
+                        const Gap(16),
+                        _ShippingFormSection(
+                          nameController: _nameController,
+                          phoneController: _phoneController,
+                          backupPhoneController: _backupPhoneController,
+                          cityController: _cityController,
+                          regionController: _regionController,
+                          addressController: _addressController,
+                          emailController: _emailController,
+                          noteController: _noteController,
+                          showBackupPhone: _showBackupPhone,
+                          showNote: _showNote,
+                          onShowBackupPhone: () =>
+                              setState(() => _showBackupPhone = true),
+                          onShowNote: () => setState(() => _showNote = true),
+                          onPhoneChanged: (PhoneNumber phone) {},
+                          onBackupPhoneChanged: (PhoneNumber phone) {},
+                        ),
+                        const Gap(24),
+                        LocalizedLabel(
+                          text: 'choose_payment_method',
+                          style: TextStyles.blackBold16.copyWith(fontSize: 18),
+                        ),
+                        const Gap(12),
+                        _PaymentMethodSection(
+                          selectedMethod: _selectedPaymentMethod,
+                          onMethodChanged: (val) =>
+                              setState(() => _selectedPaymentMethod = val),
+                        ),
+                        const Gap(24),
+                        _CompleteOrderButton(
+                          onTap: () =>
+                              context.push(AppRouter.orderConfirmedScreen),
+                        ),
+                        const Gap(12),
+                        Center(
+                          child: GestureDetector(
+                            onTap: () => _OrderDetailsBottomSheet.show(context),
+                            child: LocalizedLabel(
+                              text: 'details',
+                              style: TextStyles.darkBold16.copyWith(
+                                color: AppColors.primaryColor,
+                              ),
+                            ),
                           ),
                         ),
-                      ),
+                        const Gap(30),
+                      ],
                     ),
-                    const Gap(30),
-                  ],
-                ),
+                  ),
+                ],
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );

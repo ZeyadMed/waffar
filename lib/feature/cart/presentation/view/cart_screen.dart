@@ -25,54 +25,68 @@ class _CartScreenState extends State<CartScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Scaffold(
-        backgroundColor: Colors.grey.shade100,
-        body: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const CartSearchBar(),
-              const Gap(16),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: Text(
-                  'cart'.tr(),
-                  style: TextStyles.blackBold16.copyWith(fontSize: 18),
-                ),
-              ),
-              const Gap(16),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: Column(
-                  children: [
-                    ListView.builder(
-                      shrinkWrap: true,
-                      physics: const NeverScrollableScrollPhysics(),
-                      itemCount: 4,
-                      itemBuilder: (context, index) => CartItemCard(
-                        productName: 'prod_name_dummy'.tr(),
-                        productDescription: "Green Lion Deludo PC Case",
-                        price: 'prod_price_dummy'.tr(),
-                        quantity: _quantity1,
-                        onQuantityChanged: (val) =>
-                            setState(() => _quantity1 = val),
-                        onTapDelete: () {},
-                        onImageTap: _showProductDetails,
-                      ),
+    return Scaffold(
+      backgroundColor: Colors.grey.shade100,
+      body: SafeArea(
+        child: CustomScrollView(
+          slivers: [
+            SliverAppBar(
+              floating: true,
+              snap: true,
+              pinned: false,
+              primary: false,
+              automaticallyImplyLeading: false,
+              toolbarHeight: 64,
+              backgroundColor: Colors.transparent,
+              elevation: 0,
+              flexibleSpace: const CartSearchBar(),
+            ),
+            SliverToBoxAdapter(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Gap(16),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: Text(
+                      'cart'.tr(),
+                      style: TextStyles.blackBold16.copyWith(fontSize: 18),
                     ),
-                    const Gap(10),
-                    const OrderSummaryWidget(),
-                    const Gap(16),
-                    FreeDeliverySuggestionsWidget(
-                      onProductTap: _showProductDetails,
+                  ),
+                  const Gap(16),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: Column(
+                      children: [
+                        ListView.builder(
+                          shrinkWrap: true,
+                          physics: const NeverScrollableScrollPhysics(),
+                          itemCount: 4,
+                          itemBuilder: (context, index) => CartItemCard(
+                            productName: 'prod_name_dummy'.tr(),
+                            productDescription: "Green Lion Deludo PC Case",
+                            price: 'prod_price_dummy'.tr(),
+                            quantity: _quantity1,
+                            onQuantityChanged: (val) =>
+                                setState(() => _quantity1 = val),
+                            onTapDelete: () {},
+                            onImageTap: _showProductDetails,
+                          ),
+                        ),
+                        const Gap(10),
+                        const OrderSummaryWidget(),
+                        const Gap(16),
+                        FreeDeliverySuggestionsWidget(
+                          onProductTap: _showProductDetails,
+                        ),
+                        const Gap(30),
+                      ],
                     ),
-                    const Gap(30),
-                  ],
-                ),
+                  ),
+                ],
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );

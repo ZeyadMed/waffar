@@ -29,48 +29,65 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Scaffold(
-        body: Column(
-          children: [
-            AppBarCustom(isLogoEnabled: false),
-            Expanded(
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Expanded(
-                    flex: 1,
-                    child: CategorySidebar(
-                      categories: _mainCategories,
-                      selectedIndex: _selectedCategoryIndex,
-                      onSelect: (index) =>
-                          setState(() => _selectedCategoryIndex = index),
-                    ),
-                  ),
-                  Expanded(
-                    flex: 3,
-                    child: Container(
-                      color: Colors.white,
-                      child: SingleChildScrollView(
-                        padding: const EdgeInsets.all(12.0),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const CategoryProductsGrid(),
-                            const Gap(20),
-                            LocalizedLabel(
-                              text: 'best_brands',
-                              style: TextStyles.blackBold16,
-                            ),
-                            const Gap(15),
-                            const CategoryBrandsGrid(),
-                          ],
+    return Scaffold(
+      body: SafeArea(
+        child: CustomScrollView(
+          slivers: [
+            SliverAppBar(
+              floating: true,
+              snap: true,
+              pinned: false,
+              primary: false,
+              automaticallyImplyLeading: false,
+              toolbarHeight: 64,
+              backgroundColor: Colors.transparent,
+              elevation: 0,
+              flexibleSpace: AppBarCustom(isLogoEnabled: false),
+            ),
+            SliverLayoutBuilder(
+              builder: (context, constraints) {
+                return SliverToBoxAdapter(
+                  child: SizedBox(
+                    height: constraints.remainingPaintExtent,
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(
+                          flex: 1,
+                          child: CategorySidebar(
+                            categories: _mainCategories,
+                            selectedIndex: _selectedCategoryIndex,
+                            onSelect: (index) =>
+                                setState(() => _selectedCategoryIndex = index),
+                          ),
                         ),
-                      ),
+                        Expanded(
+                          flex: 3,
+                          child: Container(
+                            color: Colors.white,
+                            child: SingleChildScrollView(
+                              padding: const EdgeInsets.all(12.0),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  const CategoryProductsGrid(),
+                                  const Gap(20),
+                                  LocalizedLabel(
+                                    text: 'best_brands',
+                                    style: TextStyles.blackBold16,
+                                  ),
+                                  const Gap(15),
+                                  const CategoryBrandsGrid(),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
-                ],
-              ),
+                );
+              },
             ),
           ],
         ),

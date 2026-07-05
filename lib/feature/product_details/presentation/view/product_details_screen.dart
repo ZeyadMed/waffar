@@ -34,59 +34,66 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Scaffold(
-        backgroundColor: Colors.white,
-        body: Column(
-          children: [
-            const AppBarCustom(isLogoEnabled: false),
-            Expanded(
-              child: SingleChildScrollView(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    ProductImageBanner(image: _images[_selectedImageIndex]),
-                    ProductImageThumbnails(
-                      images: _images,
-                      selectedIndex: _selectedImageIndex,
-                      onSelect: (i) => setState(() => _selectedImageIndex = i),
+    return Scaffold(
+      backgroundColor: Colors.white,
+      body: SafeArea(
+        child: CustomScrollView(
+          slivers: [
+            SliverAppBar(
+              floating: true,
+              snap: true,
+              pinned: false,
+              primary: false,
+              automaticallyImplyLeading: false,
+              toolbarHeight: 64,
+              backgroundColor: Colors.transparent,
+              elevation: 0,
+              flexibleSpace: const AppBarCustom(isLogoEnabled: false),
+            ),
+            SliverToBoxAdapter(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  ProductImageBanner(image: _images[_selectedImageIndex]),
+                  ProductImageThumbnails(
+                    images: _images,
+                    selectedIndex: _selectedImageIndex,
+                    onSelect: (i) => setState(() => _selectedImageIndex = i),
+                  ),
+                  const Gap(16),
+                  const ProductInfoWidget(),
+                  const Gap(8),
+                  const ProductBrandWidget(),
+                  const Gap(4),
+                  const ProductInstallmentWidget(),
+                  const Gap(12),
+                  const ProductShippingInfoWidget(),
+                  const Gap(16),
+                  ProductQuantitySelector(
+                    quantity: _quantity,
+                    onDecrement: () {
+                      if (_quantity > 1) setState(() => _quantity--);
+                    },
+                    onIncrement: () => setState(() => _quantity++),
+                  ),
+                  const Gap(16),
+                  const ProductDescriptionWidget(),
+                  const Gap(16),
+                  const ProductRatingWidget(),
+                  const Gap(24),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: ProductAddToCartButton(onPressed: () {}),
+                        ),
+                        Image.asset("assets/images/logos_whatsapp-icon.png"),
+                      ],
                     ),
-                    const Gap(16),
-                    const ProductInfoWidget(),
-                    const Gap(8),
-                    const ProductBrandWidget(),
-                    const Gap(4),
-                    const ProductInstallmentWidget(),
-                    const Gap(12),
-                    const ProductShippingInfoWidget(),
-                    const Gap(16),
-                    ProductQuantitySelector(
-                      quantity: _quantity,
-                      onDecrement: () {
-                        if (_quantity > 1) setState(() => _quantity--);
-                      },
-                      onIncrement: () => setState(() => _quantity++),
-                    ),
-                    const Gap(16),
-                    const ProductDescriptionWidget(),
-                    const Gap(16),
-                    const ProductRatingWidget(),
-                    const Gap(24),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
-                      child: Row(
-                        children: [
-                          Expanded(
-                            child: ProductAddToCartButton(onPressed: () {}),
-                          ),
-                         
-                          Image.asset("assets/images/logos_whatsapp-icon.png"),
-                        ],
-                      ),
-                    ),
-                    const Gap(24),
-                  ],
-                ),
+                  ),
+                  const Gap(24),
+                ],
               ),
             ),
           ],

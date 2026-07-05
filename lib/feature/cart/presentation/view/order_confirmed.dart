@@ -13,10 +13,10 @@ class OrderConfirmedScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     const orderNumber = '#98776589807989';
 
-    return SafeArea(
-      child: Scaffold(
-        backgroundColor: Colors.white,
-        body: Padding(
+    return Scaffold(
+      backgroundColor: Colors.white,
+      body: SafeArea(
+        child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 24),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,

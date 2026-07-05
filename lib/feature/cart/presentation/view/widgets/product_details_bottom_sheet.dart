@@ -35,9 +35,11 @@ class ProductDetailsBottomSheet extends StatelessWidget {
               onPressed: () => Navigator.pop(context),
             ),
           ),
-          const Expanded(
-            child: SingleChildScrollView(
-              child: ProductDetailsContent(),
+          Expanded(
+            child: CustomScrollView(
+              slivers: [
+                SliverToBoxAdapter(child: ProductDetailsContent()),
+              ],
             ),
           ),
         ],
