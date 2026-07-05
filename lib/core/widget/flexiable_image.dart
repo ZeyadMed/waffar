@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'dart:convert';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:lottie/lottie.dart';
 import 'package:waffar/core/style/assets.dart';
 import 'package:waffar/core/widget/custom_shimmer_widget.dart';
@@ -79,6 +80,8 @@ class FlexibleImage extends StatelessWidget {
               Lottie.asset(Assets.assetsIconsImageLoading),
           fit: fit,
         );
+      } else if (src.endsWith('.svg')) {
+        imageWidget = SvgPicture.asset(src, fit: fit ?? BoxFit.contain);
       } else {
         // Treat as asset
         imageWidget = Image.asset(

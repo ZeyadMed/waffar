@@ -42,6 +42,30 @@ class Assets {
   /// assets/icons/no_internet.json
   static const String assetsIconsNoInternet = "assets/icons/no_internet.json";
 
+  /// Assets for assetsIconsOnbordingOne
+  /// assets/icons/onbording_one.svg
+  static const String assetsIconsOnbordingOne = "assets/icons/onbording_one.svg";
+
+  /// Assets for assetsIconsOnboardingThree
+  /// assets/icons/onboarding_three.svg
+  static const String assetsIconsOnboardingThree = "assets/icons/onboarding_three.svg";
+
+  /// Assets for assetsIconsOnboardingTwo
+  /// assets/icons/onboarding_two.svg
+  static const String assetsIconsOnboardingTwo = "assets/icons/onboarding_two.svg";
+
+  /// Assets for assetsImagesOnboardingExclusiveOffers
+  /// assets/images/onboarding_exclusive_offers.png
+  static const String assetsImagesOnboardingExclusiveOffers = "assets/images/onboarding_exclusive_offers.png";
+
+  /// Assets for assetsImagesOnboardingFastDelivery
+  /// assets/images/onboarding_fast_delivery.png
+  static const String assetsImagesOnboardingFastDelivery = "assets/images/onboarding_fast_delivery.png";
+
+  /// Assets for assetsImagesOnboardingShopEasily
+  /// assets/images/onboarding_shop_easily.png
+  static const String assetsImagesOnboardingShopEasily = "assets/images/onboarding_shop_easily.png";
+
   /// Assets for assetsImagesBanner2
   /// assets/images/banner2.png
   static const String assetsImagesBanner2 = "assets/images/banner2.png";

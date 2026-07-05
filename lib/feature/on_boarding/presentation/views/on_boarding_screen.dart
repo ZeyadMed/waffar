@@ -35,11 +35,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     'fast_delivery_description'.tr(),
   ];
 
-  // غير الصور دي بصورك الثلاثة
   final List<String> images = [
-    Assets.assetsImagesOnBoarding4, // صورة 1
-    Assets.assetsImagesOnboarding2, // صورة 3
-    Assets.assetsImagesOnboarding3, // صورة 2
+    Assets.assetsImagesOnboardingShopEasily,
+    Assets.assetsImagesOnboardingExclusiveOffers,
+    Assets.assetsImagesOnboardingFastDelivery,
   ];
 
   @override
@@ -72,53 +71,53 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               itemCount: 3,
               itemBuilder: (context, index) {
                 return Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Expanded(
-                      flex: 4,
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.only(
-                          bottomLeft: Radius.circular(24),
-                          bottomRight: Radius.circular(24),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 30,
+                          vertical: 16,
                         ),
                         child: FlexibleImage(
                           source: images[index],
-                          fit: BoxFit.cover,
+                          fit: BoxFit.contain,
                           width: double.infinity,
                         ),
                       ),
                     ),
-                    const SizedBox(height: 40),
-                    Expanded(
-                      flex: 1,
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                        child: Column(
-                          children: [
-                            LocalizedLabel(
-                              text: titles[index].tr(),
-                              maxLines: 2,
-                              textAlign: TextAlign.center,
-                              style: TextStyles.blackBold16.copyWith(
-                                fontSize: 28,
-                                fontWeight: FontWeight.bold,
-                                height: 1.2,
-                              ),
+                    //const SizedBox(height: 24),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 10.0),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          LocalizedLabel(
+                            text: titles[index].tr(),
+                            maxLines: 2,
+                            textAlign: TextAlign.center,
+                            style: TextStyles.blackBold16.copyWith(
+                              fontSize: 22,
+                              fontWeight: FontWeight.bold,
+                              color: AppColors.primaryColor,
+                              height: 1.2,
                             ),
-                            const SizedBox(height: 16),
-                            LocalizedLabel(
-                              text: descriptions[index].tr(),
-                              textAlign: TextAlign.center,
-                              maxLines: 3,
-                              style: TextStyles.blackRegular16.copyWith(
-                                fontSize: 16,
-                                color: AppColors.greyColor,
-                                height: 1.5,
-                              ),
+                          ),
+                          const SizedBox(height: 10),
+                          LocalizedLabel(
+                            text: descriptions[index].tr(),
+                            textAlign: TextAlign.center,
+                            maxLines: 3,
+                            style: TextStyles.blackRegular16.copyWith(
+                              fontSize: 14,
+                              color: AppColors.greyColor,
+                              height: 1.5,
                             ),
-                          ],
-                        ),
+                          ),
+                        ],
                       ),
                     ),
+                    const SizedBox(height: 32),
                   ],
                 );
               },
