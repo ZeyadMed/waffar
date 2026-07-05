@@ -242,5 +242,12 @@
   "old_password": "Old Password",
   "new_password": "New Password",
   "confirm_new_password": "Confirm New Password",
-  "save": "Save"
+  "save": "Save",
+  "track_order_subtitle": "Track your order status by entering your order number",
+  "enter_order_number": "Enter order number",
+  "track_order_btn": "Track your order now !",
+  "order_details_btn": "Order Details",
+  "orders_filter_beginning": "Beginning",
+  "order_cancelled_status": "Order Cancelled",
+  "order_date_prefix": "Order placed on"
 }

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
+import 'package:go_router/go_router.dart';
 import 'package:waffar/core/common_widget/label.dart';
+import 'package:waffar/core/router/app_router.dart';
 import 'package:waffar/core/style/app_colors.dart';
 import 'package:waffar/core/theme/text_styles.dart';
 
@@ -11,12 +13,12 @@ class ProfileQuickActionsWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final rows = [
       [
-        (icon: Icons.folder_open_outlined, label: 'profile_my_orders'),
-        (icon: Icons.location_on_outlined, label: 'profile_track_order'),
+        (icon: Icons.folder_open_outlined, label: 'profile_my_orders', route: AppRouter.myOrdersScreen),
+        (icon: Icons.location_on_outlined, label: 'profile_track_order', route: AppRouter.trackOrderScreen),
       ],
       [
-        (icon: Icons.access_time_outlined, label: 'profile_recently_viewed'),
-        (icon: Icons.favorite_outline, label: 'profile_wishlist'),
+        (icon: Icons.access_time_outlined, label: 'profile_recently_viewed', route: AppRouter.recentlyViewedScreen),
+        (icon: Icons.favorite_outline, label: 'profile_wishlist', route: AppRouter.wishlistScreen),
       ],
     ];
 
@@ -38,6 +40,7 @@ class ProfileQuickActionsWidget extends StatelessWidget {
                             child: ProfileActionTile(
                               icon: action.icon,
                               label: action.label,
+                              onTap: () => context.push(action.route),
                             ),
                           ),
                         ),
@@ -55,13 +58,14 @@ class ProfileQuickActionsWidget extends StatelessWidget {
 class ProfileActionTile extends StatelessWidget {
   final IconData icon;
   final String label;
+  final VoidCallback? onTap;
 
-  const ProfileActionTile({super.key, required this.icon, required this.label});
+  const ProfileActionTile({super.key, required this.icon, required this.label, this.onTap});
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: () {},
+      onTap: onTap,
       child: Container(
         decoration: BoxDecoration(
           color: Colors.white,

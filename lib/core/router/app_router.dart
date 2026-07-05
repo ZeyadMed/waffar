@@ -14,7 +14,11 @@ import 'package:waffar/feature/home/presentation/view/subcategory_screen.dart';
 import 'package:waffar/feature/on_boarding/presentation/views/on_boarding_screen.dart';
 import 'package:waffar/feature/product_details/presentation/view/product_details_screen.dart';
 import 'package:waffar/feature/profile/presentation/view/edit_profile_screen.dart';
+import 'package:waffar/feature/profile/presentation/view/my_orders_screen.dart';
 import 'package:waffar/feature/profile/presentation/view/profile_screen.dart';
+import 'package:waffar/feature/profile/presentation/view/recently_viewed_screen.dart';
+import 'package:waffar/feature/profile/presentation/view/track_order_screen.dart';
+import 'package:waffar/feature/profile/presentation/view/wishlist_screen.dart';
 import 'package:waffar/feature/splash/presentation/view/splash_screen.dart';
 import 'package:waffar/main.dart';
 
@@ -48,6 +52,10 @@ abstract class AppRouter {
   static const String customerServiceScreen = '/customerServiceScreen';
   static const String aboutUs = '/aboutUs';
   static const String updateProfileScreen = '/updateProfileScreen';
+  static const String recentlyViewedScreen = '/recentlyViewedScreen';
+  static const String wishlistScreen = '/wishlistScreen';
+  static const String trackOrderScreen = '/trackOrderScreen';
+  static const String myOrdersScreen = '/myOrdersScreen';
   static const String privacyPolicy = '/privacyPolicy';
   static const String comingSoonScreen = '/CommingSoonScreen';
 
@@ -140,6 +148,22 @@ abstract class AppRouter {
       GoRoute(
         path: updateProfileScreen,
         builder: (context, state) => const EditProfileScreen(),
+      ),
+      GoRoute(
+        path: recentlyViewedScreen,
+        builder: (context, state) => const RecentlyViewedScreen(),
+      ),
+      GoRoute(
+        path: wishlistScreen,
+        builder: (context, state) => const WishlistScreen(),
+      ),
+      GoRoute(
+        path: trackOrderScreen,
+        builder: (context, state) => const TrackOrderScreen(),
+      ),
+      GoRoute(
+        path: myOrdersScreen,
+        builder: (context, state) => const MyOrdersScreen(),
       ),
 
       // GoRoute(

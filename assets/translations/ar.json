@@ -241,5 +241,12 @@
   "old_password": "كلمة المرور القديمة",
   "new_password": "كلمة المرور الجديدة",
   "confirm_new_password": "تأكيد كلمة المرور الجديدة",
-  "save": "حفظ"
+  "save": "حفظ",
+  "track_order_subtitle": "تتبع حالة طلبك عبر إدخال رقم الطلب",
+  "enter_order_number": "ادخل رقم الطلب",
+  "track_order_btn": "تتبع طلبك الان !",
+  "order_details_btn": "تفاصيل الطلب",
+  "orders_filter_beginning": "البداية",
+  "order_cancelled_status": "طلب ملغى",
+  "order_date_prefix": "تم الطلب يوم"
 }

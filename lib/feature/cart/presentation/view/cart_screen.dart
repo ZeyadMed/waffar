@@ -17,7 +17,7 @@ class CartScreen extends StatefulWidget {
 
 class _CartScreenState extends State<CartScreen> {
   int _quantity1 = 1;
-  int _quantity2 = 1;
+ // int _quantity2 = 1;
 
   void _showProductDetails() {
     ProductDetailsBottomSheet.show(context);

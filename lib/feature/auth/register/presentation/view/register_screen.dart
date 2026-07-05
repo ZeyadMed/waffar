@@ -28,7 +28,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
       TextEditingController();
   bool obscurePassword = true;
   bool obscureConfirmPassword = true;
-  String _phoneNumber = '';
+ // String _phoneNumber = '';
   final _formKey = GlobalKey<FormState>();
 
   @override
