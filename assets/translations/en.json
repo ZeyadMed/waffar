@@ -229,5 +229,18 @@
   "cart_prod_feature_2": "Ultra-high-definition screen with vibrant colors.",
   "cart_prod_feature_3": "Fast performance thanks to advanced Apple processors.",
   "cart_prod_feature_4": "Professional cameras for photography.",
-  "cart_prod_feature_5": "Advanced security system and privacy protection."
+  "cart_prod_feature_5": "Advanced security system and privacy protection.",
+  "logout_title": "Logout",
+  "logout_confirm_message": "Are you sure you want to logout?",
+  "logout_confirm": "Confirm",
+  "logout_cancel": "Cancel",
+  "edit_account": "Edit Account",
+  "edit_delivery_address": "Edit Delivery Address",
+  "choose_city": "Choose City",
+  "choose_area": "Choose Area",
+  "change_password_title": "Change Password",
+  "old_password": "Old Password",
+  "new_password": "New Password",
+  "confirm_new_password": "Confirm New Password",
+  "save": "Save"
 }

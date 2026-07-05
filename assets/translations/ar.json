@@ -228,5 +228,18 @@
   "cart_prod_feature_2": "شاشة فائقة الوضوح بألوان نابضة بالحياة.",
   "cart_prod_feature_3": "أداء سريع بفضل معالجات Apple المتقدمة.",
   "cart_prod_feature_4": "كاميرات احترافية للتصوير الفوتوغرافي.",
-  "cart_prod_feature_5": "نظام أمان متطور وحماية للخصوصية."
+  "cart_prod_feature_5": "نظام أمان متطور وحماية للخصوصية.",
+  "logout_title": "تسجيل الخروج",
+  "logout_confirm_message": "هل تريد تسجيل الخروج؟",
+  "logout_confirm": "تأكيد",
+  "logout_cancel": "إلغاء",
+  "edit_account": "تعديل الحساب",
+  "edit_delivery_address": "تعديل عنوان التوصيل",
+  "choose_city": "اختر المدينة",
+  "choose_area": "اختر المنطقة",
+  "change_password_title": "تعديل كلمة المرور",
+  "old_password": "كلمة المرور القديمة",
+  "new_password": "كلمة المرور الجديدة",
+  "confirm_new_password": "تأكيد كلمة المرور الجديدة",
+  "save": "حفظ"
 }

@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
+import 'package:go_router/go_router.dart';
 import 'package:waffar/core/common_widget/label.dart';
+import 'package:waffar/core/router/app_router.dart';
 import 'package:waffar/core/style/app_colors.dart';
 import 'package:waffar/core/theme/text_styles.dart';
+import 'package:waffar/feature/profile/presentation/view/widgets/logout_dialog_widget.dart';
 
 class ProfileCardWidget extends StatelessWidget {
   const ProfileCardWidget({super.key});
@@ -21,7 +24,7 @@ class ProfileCardWidget extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               GestureDetector(
-                onTap: () {},
+                onTap: () => LogoutDialogWidget.show(context),
                 child: const Icon(
                   Icons.logout,
                   color: AppColors.primaryColor,
@@ -29,7 +32,7 @@ class ProfileCardWidget extends StatelessWidget {
                 ),
               ),
               GestureDetector(
-                onTap: () {},
+                onTap: () => context.push(AppRouter.updateProfileScreen),
                 child: const Icon(
                   Icons.edit_outlined,
                   color: AppColors.primaryColor,
