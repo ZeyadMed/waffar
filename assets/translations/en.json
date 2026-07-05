@@ -249,5 +249,6 @@
   "order_details_btn": "Order Details",
   "orders_filter_beginning": "Beginning",
   "order_cancelled_status": "Order Cancelled",
-  "order_date_prefix": "Order placed on"
+  "order_date_prefix": "Order placed on",
+  "pressAgain": "Press again to exit"
 }

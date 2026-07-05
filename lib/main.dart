@@ -48,7 +48,7 @@ Future<void> main() async {
         path: 'assets/translations',
         fallbackLocale: const Locale('ar'),
         startLocale: const Locale('ar'),
-        saveLocale: true,
+        saveLocale: false,
         useOnlyLangCode: true,
         child: const MyApp(),
       ),

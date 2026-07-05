@@ -248,5 +248,6 @@
   "order_details_btn": "تفاصيل الطلب",
   "orders_filter_beginning": "البداية",
   "order_cancelled_status": "طلب ملغى",
-  "order_date_prefix": "تم الطلب يوم"
+  "order_date_prefix": "تم الطلب يوم",
+  "pressAgain": "اضغط مرة أخرى للخروج"
 }

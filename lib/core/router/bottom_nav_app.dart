@@ -1,7 +1,6 @@
 import 'package:dio/dio.dart';
-import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:waffar/core/common_widget/custom_error_message.dart';
+import 'package:waffar/core/common_widget/custom_success_message.dart';
 import 'package:waffar/core/router/bottom_nav_bar.dart';
 import 'package:waffar/core/service_locator/service_locator.dart';
 import 'package:waffar/core/style/app_colors.dart';
@@ -66,7 +65,11 @@ class _BottomNavAppState extends State<BottomNavApp> {
     if (_lastBackPressed == null ||
         now.difference(_lastBackPressed!) > const Duration(seconds: 2)) {
       _lastBackPressed = now;
-      CustomErrorOverlay.show(context: context, text: "pressAgain".tr());
+      CustomSuccessOverlay.show(
+        context: context,
+        text: 'pressAgain',
+        backgroundColor: Colors.black87.withValues(alpha: 0.6),
+      );
       return false;
     }
     return true;
@@ -75,7 +78,9 @@ class _BottomNavAppState extends State<BottomNavApp> {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final scaffoldColor = isDark ? const Color(0xFF111827) : AppColors.backgroundColor;
+    final scaffoldColor = isDark
+        ? const Color(0xFF111827)
+        : AppColors.backgroundColor;
 
     final children = List.generate(
       5,
