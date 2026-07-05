@@ -52,13 +52,7 @@ class _SplashScreenState extends State<SplashScreen>
       create: (context) => SplashCubit()..startSplashScreen(),
       child: BlocListener<SplashCubit, String>(
         listener: (context, state) {
-          if (state == 'home') {
-            GoRouter.of(context).pushReplacement(AppRouter.initialRoot);
-          } else if (state == 'onboarding') {
-            GoRouter.of(context).pushReplacement(AppRouter.onboarding);
-          } else if (state == 'login') {
-            GoRouter.of(context).pushReplacement(AppRouter.login);
-          }
+          GoRouter.of(context).pushReplacement(AppRouter.onboarding);
         },
         child: Scaffold(
           body: Container(

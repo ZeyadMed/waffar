@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:waffar/core/widget/app_bar_custom.dart';
 import 'package:waffar/feature/profile/presentation/view/widgets/profile_card_widget.dart';
-import 'package:waffar/feature/profile/presentation/view/widgets/profile_pending_order_widget.dart';
 import 'package:waffar/feature/profile/presentation/view/widgets/profile_quick_actions_widget.dart';
 import 'package:waffar/feature/profile/presentation/view/widgets/profile_security_note_widget.dart';
 import 'package:waffar/feature/profile/presentation/view/widgets/profile_social_media_widget.dart';
@@ -43,8 +42,8 @@ class ProfileScreen extends StatelessWidget {
                         const ProfileSecurityNoteWidget(),
                         const Gap(12),
                         const ProfileQuickActionsWidget(),
-                        const Gap(12),
-                        const ProfilePendingOrderWidget(),
+                        // const Gap(12),
+                        // const ProfilePendingOrderWidget(),
                         const Gap(12),
                         const ProfileSocialMediaWidget(),
                         const Gap(20),

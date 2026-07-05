@@ -13,6 +13,7 @@ import 'package:waffar/core/widget/custom_button.dart';
 import 'package:waffar/core/widget/custom_text_field.dart';
 import 'package:waffar/core/widget/divider_widget.dart';
 
+import 'package:waffar/core/cache_manager/cache_manager.dart';
 import '../../../../../../core/style/app_colors.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -104,11 +105,12 @@ class _LoginScreenState extends State<LoginScreen> {
 
               // Sign In Button
               CustomButton(
-                onPressed: () {
+                onPressed: () async {
                   if (_formKey.currentState!.validate()) {
-                    // TODO: Handle login logic
+                    final router = GoRouter.of(context);
+                    await CacheManager.saveAccessToken('demo_token');
+                    router.go(AppRouter.initialRoot);
                   }
-                  context.go(AppRouter.initialRoot);
                 },
                 title: "sign_in".tr(),
               ),
