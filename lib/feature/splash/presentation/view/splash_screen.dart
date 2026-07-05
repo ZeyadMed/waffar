@@ -46,6 +46,7 @@ class _SplashScreenState extends State<SplashScreen>
     super.dispose();
   }
 
+
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
@@ -74,11 +75,12 @@ class _SplashScreenState extends State<SplashScreen>
                     width: 300,
                     height: 300,
                   ),
+                  Gap(10),
                   LocalizedLabel(
                     text: 'waffar',
                     style: TextStyles.darkBold14.copyWith(
                       fontSize: 25,
-                      color: AppColors.whiteColor.withOpacity(0.7),
+                      color: AppColors.whiteColor,
                       letterSpacing: 1.5,
                     ),
                     textAlign: TextAlign.center,
