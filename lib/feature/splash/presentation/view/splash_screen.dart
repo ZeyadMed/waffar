@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lottie/lottie.dart';
 import 'package:waffar/core/router/app_router.dart';
 import 'package:waffar/core/style/app_colors.dart';
-import 'package:waffar/feature/splash/presentation/view/widgets/waffar_animated_logo.dart';
 import 'package:waffar/feature/splash/presentation/view_model/cubit/splash_cubit.dart';
 
 class SplashScreen extends StatelessWidget {
@@ -15,13 +15,7 @@ class SplashScreen extends StatelessWidget {
       create: (context) => SplashCubit()..startSplashScreen(),
       child: BlocListener<SplashCubit, String>(
         listener: (context, state) {
-          if (state == 'onboarding') {
-            context.go(AppRouter.onboarding);
-          } else if (state == 'home') {
-            context.go(AppRouter.initialRoot);
-          } else if (state == 'login') {
-            context.go(AppRouter.login);
-          }
+          context.go(AppRouter.onboarding);
         },
         child: Scaffold(
           body: Container(
@@ -34,8 +28,8 @@ class SplashScreen extends StatelessWidget {
                 colors: [AppColors.primaryColor, AppColors.secondaryColor],
               ),
             ),
-            child: const Center(
-              child: WaffarAnimatedLogo(size: 200),
+            child: Center(
+              child: Lottie.asset('assets/icons/wafar_logo_animation.json'),
             ),
           ),
         ),
@@ -43,4 +37,3 @@ class SplashScreen extends StatelessWidget {
     );
   }
 }
-
