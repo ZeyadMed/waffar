@@ -7,15 +7,12 @@ import 'package:waffar/core/widget/flexiable_image.dart';
 import 'package:waffar/feature/cart/presentation/view/widgets/cart_item_quantity_selector.dart';
 
 class CartItemCard extends StatelessWidget {
-  final String productName;
-  final String productDescription;
-  final String price;
+  final String productName, productDescription, price;
   final void Function()? onTapDelete;
   final int quantity;
   final ValueChanged<int> onQuantityChanged;
   final VoidCallback? onImageTap;
-  final bool showQuantitySelector;
-  final bool showDeleteIcon;
+  final bool showQuantitySelector, showDeleteIcon;
 
   const CartItemCard({
     super.key,
@@ -47,7 +44,7 @@ class CartItemCard extends StatelessWidget {
           children: [
             GestureDetector(
               onTap: onImageTap,
-              child: FlexibleImage(
+              child: const FlexibleImage(
                 source: Assets.assetsImagesIphone,
                 width: 70,
                 height: 90,
@@ -81,9 +78,7 @@ class CartItemCard extends StatelessWidget {
                   const Gap(4),
                   Text(
                     productDescription,
-                    style: TextStyles.blackRegular12.copyWith(
-                      color: Colors.grey.shade600,
-                    ),
+                    style: TextStyles.blackRegular12.copyWith(color: Colors.grey.shade600),
                   ),
                   const Gap(12),
                   Row(
@@ -106,3 +101,4 @@ class CartItemCard extends StatelessWidget {
     );
   }
 }
+

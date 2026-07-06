@@ -4,6 +4,7 @@ import 'package:gap/gap.dart';
 import 'package:waffar/core/common_widget/label.dart';
 import 'package:waffar/core/style/app_colors.dart';
 import 'package:waffar/core/theme/text_styles.dart';
+import 'package:waffar/core/widget/store_option_card.dart';
 
 class StoreSwitcherBottomSheet extends StatefulWidget {
   const StoreSwitcherBottomSheet({super.key});
@@ -47,7 +48,7 @@ class _StoreSwitcherBottomSheetState extends State<StoreSwitcherBottomSheet> {
                   style: TextStyles.blackBold16,
                 ),
               ),
-              Spacer(),
+              const Spacer(),
               IconButton(
                 icon: const Icon(Icons.close, color: AppColors.primaryColor),
                 onPressed: () => Navigator.pop(context),
@@ -55,99 +56,33 @@ class _StoreSwitcherBottomSheetState extends State<StoreSwitcherBottomSheet> {
             ],
           ),
           const Gap(20),
-          _buildStoreOption(
+          StoreOptionCard(
             index: 0,
             title: 'store_uae'.tr(),
+            isSelected: _selectedStoreIndex == 0,
             features: [
               'store_uae_feature1'.tr(),
               'store_uae_feature2'.tr(),
               'store_uae_feature3'.tr(),
             ],
+            onTap: () => setState(() => _selectedStoreIndex = 0),
           ),
           const Gap(15),
-          _buildStoreOption(
+          StoreOptionCard(
             index: 1,
             title: 'store_ksa'.tr(),
+            isSelected: _selectedStoreIndex == 1,
             features: [
               'store_ksa_feature1'.tr(),
               'store_ksa_feature2'.tr(),
               'store_ksa_feature3'.tr(),
             ],
+            onTap: () => setState(() => _selectedStoreIndex = 1),
           ),
           const Gap(30),
         ],
       ),
     );
   }
-
-  Widget _buildStoreOption({
-    required int index,
-    required String title,
-    required List<String> features,
-  }) {
-    final isSelected = _selectedStoreIndex == index;
-    return GestureDetector(
-      onTap: () {
-        setState(() {
-          _selectedStoreIndex = index;
-        });
-      },
-      child: Container(
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: isSelected
-              ? AppColors.primaryColor.withValues(alpha: 0.1)
-              : Colors.white,
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(
-            color: isSelected ? AppColors.primaryColor : Colors.grey.shade300,
-            width: 1,
-          ),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.end, // Align to right (Arabic)
-          children: [
-            Row(
-              children: [
-                Icon(
-                  isSelected ? Icons.check_box : Icons.check_box_outline_blank,
-                  color: isSelected ? AppColors.primaryColor : Colors.grey,
-                ),
-                const Gap(10),
-                Text(
-                  title,
-                  style: TextStyles.blackBold14.copyWith(
-                    color: isSelected ? AppColors.primaryColor : Colors.black,
-                  ),
-                ),
-              ],
-            ),
-            const Gap(10),
-            ...features.map(
-              (feature) => Padding(
-                padding: const EdgeInsets.only(bottom: 6.0),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  children: [
-                    const Icon(
-                      Icons.check,
-                      size: 14,
-                      color: AppColors.primaryColor,
-                    ),
-                    const Gap(6),
-                    Text(
-                      feature,
-                      style: TextStyles.blackRegular12.copyWith(
-                        color: Colors.grey.shade600,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
 }
+
