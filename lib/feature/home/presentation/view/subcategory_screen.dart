@@ -22,7 +22,11 @@ class _SubcategoryScreenState extends State<SubcategoryScreen> {
   String? _selectedFilter;
   String? _selectedSort;
 
-  final List<String> _filterOptions = ['all', 'available_filter', 'unavailable_filter'];
+  final List<String> _filterOptions = [
+    'all',
+    'available_filter',
+    'unavailable_filter',
+  ];
   final List<String> _sortOptions = [
     'most_relevant',
     'sort_highest_price',
@@ -181,37 +185,79 @@ class _SubcategoryScreenState extends State<SubcategoryScreen> {
           children: [
             Row(
               children: [
-                Text('cat_tv_name'.tr(), style: TextStyles.blackBold16),
-                Gap(5),
-                Text(
-                  'products_available'.tr(),
-                  style: TextStyles.blackBold14.copyWith(color: Colors.grey),
+                Container(
+                  padding: const EdgeInsets.all(5.0),
+                  decoration: BoxDecoration(
+                    color: AppColors.whiteColor,
+                    borderRadius: BorderRadius.circular(4),
+                    border: Border.all(color: Colors.grey.shade300),
+                  ),
+                  child: Image.asset(
+                    Assets.assetsImagesTv,
+                    width: 70,
+                    height: 40,
+                  ),
+                ),
+                Gap(10),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Text('cat_tv_name'.tr(), style: TextStyles.blackBold16),
+                        Gap(5),
+                        Text(
+                          'products_available'.tr(),
+                          style: TextStyles.blackBold14.copyWith(
+                            color: Colors.grey.shade600,
+                            fontSize: 12,
+                            fontWeight: FontWeight.w400,
+                          ),
+                        ),
+                      ],
+                    ),
+                    Gap(5),
+                    Container(
+                      padding: const EdgeInsets.all(8.0),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(8),
+                        border: Border.all(color: Colors.red.shade200),
+                        color: AppColors.redColor2.withValues(alpha: 0.1),
+                      ),
+                      child: Row(
+                        children: [
+                          Icon(
+                            Icons.local_taxi_outlined,
+                            size: 16,
+                            color: AppColors.redColor2,
+                          ),
+                          Gap(5),
+                          Text(
+                            'fast_shipping_percent'.tr(),
+                            style: TextStyles.blackBold14.copyWith(
+                              color: AppColors.redColor2,
+                              fontSize: 12,
+                              fontWeight: FontWeight.w400,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
                 ),
               ],
             ),
-            Gap(10),
-            Container(
-              padding: const EdgeInsets.all(8.0),
-              decoration: BoxDecoration(
-                color: AppColors.redColor2.withValues(alpha: 0.1),
-              ),
-              child: Text(
-                'fast_shipping_percent'.tr(),
-                style: TextStyles.blackBold14.copyWith(
-                  color: AppColors.redColor2,
-                ),
-              ),
-            ),
+
             Gap(5),
-            Divider(color: Colors.grey.shade300, thickness: 1),
+            Divider(color: Colors.grey.shade300, thickness: .5),
             Gap(5),
             GridView.count(
               crossAxisCount: 2,
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
               childAspectRatio: 5.5,
-              crossAxisSpacing: 8,
-              mainAxisSpacing: 8,
+              crossAxisSpacing: 4,
+              mainAxisSpacing: 0.5,
               children: _quickFilters.map((filter) {
                 final label = filter['label'] as String;
                 final icon = filter['icon'] as IconData;
@@ -227,9 +273,15 @@ class _SubcategoryScreenState extends State<SubcategoryScreen> {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.start,
                     children: [
-                      Icon(icon, size: 18, color: AppColors.redColor2),
+                      Icon(icon, size: 15, color: Colors.red.shade400),
                       Gap(10),
-                      Text(label.tr(), style: TextStyles.blackBold14),
+                      Text(
+                        label.tr(),
+                        style: TextStyles.blackBold14.copyWith(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w400,
+                        ),
+                      ),
                     ],
                   ),
                 );

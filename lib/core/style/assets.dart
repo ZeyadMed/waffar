@@ -32,7 +32,7 @@ class Assets {
 
   /// Assets for assetsIconsImageLoading
   /// assets/icons/image_loading.json
-  static const String assetsIconsImageLoading = "assets/icons/image_loading.json";
+  static const String assetsIconsImageLoading = "assets/images/logs.jpeg";
 
   /// Assets for assetsIconsLottieJson
   /// assets/icons/lottie_json.json
@@ -104,7 +104,7 @@ class Assets {
 
   /// Assets for assetsImagesSplash
   /// assets/images/splash.png
-  static const String assetsImagesSplash = "assets/images/splash.png";
+  static const String assetsImagesSplash = "assets/images/logos.png";
 
   /// Assets for assetsImagesTv
   /// assets/images/tv.png
@@ -112,7 +112,7 @@ class Assets {
 
   /// Assets for assetsImagesWaffarLogo
   /// assets/images/waffar_logo.png
-  static const String assetsImagesWaffarLogo = "assets/images/waffar_logo.png";
+  static const String assetsImagesWaffarLogo = "assets/images/logos.png";
 
   /// Assets for assetsTranslationsAr
   /// assets/translations/ar.json
