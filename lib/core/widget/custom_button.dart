@@ -28,7 +28,7 @@ class CustomButton extends StatelessWidget {
     this.icon,
     this.backgroundColor = AppColors.primaryColor,
     this.textColor = Colors.white,
-    this.borderRadius = 12.0,
+    this.borderRadius = 16.0,
     this.padding = const EdgeInsets.all(15),
     this.outerPadding = const EdgeInsets.symmetric(horizontal: 15.0),
     required this.onPressed,
@@ -45,49 +45,58 @@ class CustomButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: outerPadding,
-      child: GestureDetector(
-        onTap: onPressed,
-        child: Container(
-          width: width ?? double.infinity, // ← Fixed
-          height: height,
-          padding: padding,
-          decoration: BoxDecoration(
-            color: backgroundColor,
-            borderRadius: BorderRadius.circular(borderRadius),
-            border: borderColor != null
-                ? Border.all(color: borderColor!)
-                : null,
-          ),
-          child: isIcon
-              ? Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    if (icon != null) ...[icon!, Gap(10.w)],
-                    Flexible(
-                      child: FittedBox(
-                        fit: BoxFit.scaleDown,
-                        child: LocalizedLabel(
-                          text: title,
-                          style: TextStyles.darkBold16.copyWith(
-                            color: textColor,
-                            fontWeight: fontWeight ?? FontWeight.w700,
-                            fontSize: fontSize ?? 16.spMax,
+      child: Material(
+        color: backgroundColor,
+        elevation:
+            borderColor == null && backgroundColor == AppColors.primaryColor
+            ? 2
+            : 0,
+        shadowColor: AppColors.primaryColor.withValues(alpha: 0.22),
+        borderRadius: BorderRadius.circular(borderRadius),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onPressed,
+          child: Container(
+            width: width ?? double.infinity,
+            height: height ?? 52.h,
+            padding: padding,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(borderRadius),
+              border: borderColor != null
+                  ? Border.all(color: borderColor!)
+                  : null,
+            ),
+            child: isIcon
+                ? Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      if (icon != null) ...[icon!, Gap(10.w)],
+                      Flexible(
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: LocalizedLabel(
+                            text: title,
+                            style: TextStyles.darkBold16.copyWith(
+                              color: textColor,
+                              fontWeight: fontWeight ?? FontWeight.w700,
+                              fontSize: fontSize ?? 16.spMax,
+                            ),
                           ),
                         ),
                       ),
-                    ),
-                  ],
-                )
-              : Center(
-                  child: LocalizedLabel(
-                    text: title,
-                    style: TextStyles.darkBold16.copyWith(
-                      color: textColor,
-                      fontWeight: fontWeight ?? FontWeight.w700,
-                      fontSize: fontSize ?? 16.spMax,
+                    ],
+                  )
+                : Center(
+                    child: LocalizedLabel(
+                      text: title,
+                      style: TextStyles.darkBold16.copyWith(
+                        color: textColor,
+                        fontWeight: fontWeight ?? FontWeight.w700,
+                        fontSize: fontSize ?? 16.spMax,
+                      ),
                     ),
                   ),
-                ),
+          ),
         ),
       ),
     );

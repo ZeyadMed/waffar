@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:waffar/core/style/app_colors.dart';
 import 'package:waffar/core/theme/color_manager.dart';
 import 'package:waffar/core/theme/font_manager.dart';
 import 'package:waffar/core/theme/style_manager.dart';
@@ -34,23 +35,32 @@ mixin AppThemeData on ThemeData {
 
     cardTheme: CardThemeData(
       color: ColorManager.white,
-      elevation: AppSize.s4,
-      shadowColor: ColorManager.grey,
+      elevation: 1,
+      shadowColor: const Color(0xFF291B32).withValues(alpha: 0.08),
+      surfaceTintColor: Colors.transparent,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
     ),
-    scaffoldBackgroundColor: ColorManager.white,
+    scaffoldBackgroundColor: AppColors.backgroundColor,
     appBarTheme: AppBarTheme(
       centerTitle: true,
-      backgroundColor: ColorManager.primary,
-      elevation: AppSize.s4,
-      shadowColor: ColorManager.lightPrimary,
+      backgroundColor: ColorManager.white,
+      elevation: 0,
+      shadowColor: Colors.transparent,
       systemOverlayStyle: const SystemUiOverlayStyle(
         statusBarColor: Colors.transparent,
-        statusBarIconBrightness: Brightness.light,
+        statusBarIconBrightness: Brightness.dark,
       ),
       titleTextStyle: getRegularStyle(
         fontSize: FontSize.s16,
-        color: ColorManager.white,
+        color: ColorManager.darkGrey,
       ),
+    ),
+    dividerColor: AppColors.borderColor,
+    iconTheme: const IconThemeData(color: AppColors.darkTextColor),
+    textSelectionTheme: const TextSelectionThemeData(
+      cursorColor: AppColors.primaryColor,
+      selectionColor: Color(0x33861AD4),
+      selectionHandleColor: AppColors.primaryColor,
     ),
 
     buttonTheme: ButtonThemeData(
@@ -66,9 +76,8 @@ mixin AppThemeData on ThemeData {
           fontSize: FontSize.s17,
         ),
         backgroundColor: ColorManager.primary,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(FontSize.s12),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        elevation: 0,
       ),
     ),
     textTheme: TextTheme(
@@ -104,7 +113,9 @@ mixin AppThemeData on ThemeData {
       ),
     ),
     inputDecorationTheme: InputDecorationTheme(
-      contentPadding: const EdgeInsets.all(AppPadding.p8),
+      filled: true,
+      fillColor: ColorManager.white,
+      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       hintStyle: getRegularStyle(
         color: ColorManager.grey,
         fontSize: FontSize.s14,
@@ -116,25 +127,25 @@ mixin AppThemeData on ThemeData {
       errorStyle: getRegularStyle(color: ColorManager.error, fontSize: 14.sp),
       enabledBorder: OutlineInputBorder(
         borderSide: BorderSide(color: ColorManager.grey, width: AppSize.s1_5),
-        borderRadius: const BorderRadius.all(Radius.circular(AppSize.s8)),
+        borderRadius: const BorderRadius.all(Radius.circular(14)),
       ),
       focusedBorder: OutlineInputBorder(
         borderSide: BorderSide(
           color: ColorManager.primary,
           width: AppSize.s1_5,
         ),
-        borderRadius: const BorderRadius.all(Radius.circular(AppSize.s8)),
+        borderRadius: const BorderRadius.all(Radius.circular(14)),
       ),
       errorBorder: OutlineInputBorder(
         borderSide: BorderSide(color: ColorManager.error, width: AppSize.s1_5),
-        borderRadius: const BorderRadius.all(Radius.circular(AppSize.s8)),
+        borderRadius: const BorderRadius.all(Radius.circular(14)),
       ),
       focusedErrorBorder: OutlineInputBorder(
         borderSide: BorderSide(
           color: ColorManager.primary,
           width: AppSize.s1_5,
         ),
-        borderRadius: const BorderRadius.all(Radius.circular(AppSize.s8)),
+        borderRadius: const BorderRadius.all(Radius.circular(14)),
       ),
     ),
   );

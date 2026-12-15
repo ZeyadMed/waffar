@@ -2,16 +2,16 @@ import 'package:flutter/material.dart';
 
 abstract final class AppColors {
   static const Color primaryColor = Color(0xff861ad4);
-  static const Color primaryDarkColor = Color(0xff7d6644);
+  static const Color primaryDarkColor = Color(0xff5b168f);
   static const Color secondaryColor = Color(0xff2e115b);
-  static const Color homeBGColor = Color(0xffebdbe6);
-  static const Color highlightColor = Color(0xffeddbca);
-  static const Color brandBgColor = Color(0xfff7f2ea);
-  static const Color fontDarkColor = Color(0xff2c1a0d);
-  static const Color textFieldBGColor = Color(0xffeddbca);
-  static const Color backgroundColor = Color(0xfff7f2ea);
+  static const Color homeBGColor = Color(0xfff3e7fb);
+  static const Color highlightColor = Color(0xffffeadb);
+  static const Color brandBgColor = Color(0xfff8f2fc);
+  static const Color fontDarkColor = Color(0xff291b32);
+  static const Color textFieldBGColor = Color(0xfffaf7fc);
+  static const Color backgroundColor = Color(0xfff8f5fb);
   static const Color accentColor = Color(0xffB89669);
-  static const Color darkTextColor = Color(0xff2C2C2C);
+  static const Color darkTextColor = Color(0xff291b32);
   static const Color lightTextColor = Color(0xff8D8D8D);
   static const Color blackColor = Color(0xff000000);
   static const Color semiBlackColor = Color(0xff242426);
@@ -39,11 +39,10 @@ abstract final class AppColors {
   static final Color? theMixedColors =
       Color.lerp(mixedCyanColor, mixedLightBlueColor, 0.5);
   static const Color hintTextColor = Color(0xff91958E);
-  static const Color borderColor = Color(0xffE8EBE6);
+  static const Color borderColor = Color(0xffeadff1);
   static const Color orangeColor = Color(0xffFF6B00);
   static const Color lightOrangeColor = Color(0xffFFC107);
   static const Color filledColor = Color(0xFFF5F9FF);
   static const Color petrollColor = Color(0xFF003B63);
   static const Color fillColor = Color(0xFFF5F9FF);
 }
-

@@ -5,7 +5,7 @@ class FontConstants {
   FontConstants._();
 
   /// Matches the family registered in pubspec.yaml.
-  static const String fontFamily = 'Alexandria';
+  static const String fontFamily = 'IBM Plex Sans Arabic';
 }
 
 class FontWeightManager {

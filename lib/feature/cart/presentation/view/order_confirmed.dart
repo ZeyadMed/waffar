@@ -14,7 +14,6 @@ class OrderConfirmedScreen extends StatelessWidget {
     const orderNumber = '#98776589807989';
 
     return Scaffold(
-      backgroundColor: Colors.white,
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 24),

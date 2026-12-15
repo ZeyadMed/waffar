@@ -139,9 +139,10 @@ class _CustomtextfieldState extends State<Customtextfield> {
                 }
               },
           decoration: InputDecoration(
+            isDense: true,
             contentPadding: EdgeInsets.symmetric(
-              vertical: (widget.hieght ?? 12.h).toDouble(),
-              horizontal: 20.w,
+              vertical: (widget.hieght ?? 10.h).toDouble(),
+              horizontal: 16.w,
             ),
             hintText: widget.hintText.tr(),
             fillColor: AppColors.whiteColor,
@@ -155,21 +156,18 @@ class _CustomtextfieldState extends State<Customtextfield> {
             prefixIconColor: AppColors.greyColor2,
             suffixIcon: widget.suffix,
             border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(30.r),
-              // borderSide: const BorderSide(
-              // color: Colors.grey,
-              // width: 0.5,
-              // ),
+              borderRadius: BorderRadius.circular(widget.borderRadious ?? 12.r),
+              borderSide: BorderSide(color: Colors.grey.shade300),
             ),
             enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(widget.borderRadious ?? 5.r),
-              borderSide: const BorderSide(color: Colors.grey, width: 0.5),
+              borderRadius: BorderRadius.circular(widget.borderRadious ?? 12.r),
+              borderSide: BorderSide(color: Colors.grey.shade300),
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(widget.borderRadious ?? 12.r),
               borderSide: const BorderSide(
                 color: AppColors.primaryColor,
-                width: 0.5,
+                width: 1.4,
               ),
             ),
             errorBorder: OutlineInputBorder(

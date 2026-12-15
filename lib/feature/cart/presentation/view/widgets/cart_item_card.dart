@@ -36,8 +36,15 @@ class CartItemCard extends StatelessWidget {
         width: double.infinity,
         decoration: BoxDecoration(
           color: AppColors.whiteColor,
-          borderRadius: BorderRadius.circular(8.0),
-          border: Border.all(color: Colors.grey.shade300, width: 1),
+          borderRadius: BorderRadius.circular(16.0),
+          border: Border.all(color: AppColors.borderColor),
+          boxShadow: [
+            BoxShadow(
+              color: AppColors.darkTextColor.withValues(alpha: 0.04),
+              blurRadius: 12,
+              offset: const Offset(0, 4),
+            ),
+          ],
         ),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -71,20 +78,31 @@ class CartItemCard extends StatelessWidget {
                       if (showDeleteIcon)
                         GestureDetector(
                           onTap: onTapDelete,
-                          child: const Icon(Icons.delete_outline, color: Colors.grey, size: 20),
+                          child: const Icon(
+                            Icons.delete_outline,
+                            color: Colors.grey,
+                            size: 20,
+                          ),
                         ),
                     ],
                   ),
                   const Gap(4),
                   Text(
                     productDescription,
-                    style: TextStyles.blackRegular12.copyWith(color: Colors.grey.shade600),
+                    style: TextStyles.blackRegular12.copyWith(
+                      color: Colors.grey.shade600,
+                    ),
                   ),
                   const Gap(12),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text(price, style: TextStyles.blackBold16.copyWith(color: AppColors.primaryColor)),
+                      Text(
+                        price,
+                        style: TextStyles.blackBold16.copyWith(
+                          color: AppColors.primaryColor,
+                        ),
+                      ),
                       if (showQuantitySelector)
                         CartItemQuantitySelector(
                           quantity: quantity,
@@ -101,4 +119,3 @@ class CartItemCard extends StatelessWidget {
     );
   }
 }
-

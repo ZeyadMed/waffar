@@ -27,9 +27,9 @@ class BottomNavBar extends StatelessWidget {
       selectedIcon: Icons.grid_view_rounded,
     ),
     _NavItem(
-      labelKey: '',
-      unselectedIcon: Icons.public,
-      selectedIcon: Icons.public,
+      labelKey: 'store',
+      unselectedIcon: Icons.storefront_outlined,
+      selectedIcon: Icons.storefront_rounded,
     ),
     _NavItem(
       labelKey: 'cart',
@@ -59,7 +59,7 @@ class BottomNavBar extends StatelessWidget {
         color: navBarColor,
         border: Border(
           top: BorderSide(
-            color: isDark ? Colors.white12 : const Color(0xFFE8ECF3),
+            color: isDark ? Colors.white12 : AppColors.borderColor,
           ),
         ),
       ),
@@ -86,18 +86,31 @@ class BottomNavBar extends StatelessWidget {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(
-                        isSelected ? item.selectedIcon : item.unselectedIcon,
-                        size: 24.sp,
-                        color: isSelected ? selectedColor : unselectedColor,
+                      AnimatedContainer(
+                        duration: const Duration(milliseconds: 180),
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 12.w,
+                          vertical: 5.h,
+                        ),
+                        decoration: BoxDecoration(
+                          color: isSelected
+                              ? selectedColor.withValues(alpha: 0.12)
+                              : Colors.transparent,
+                          borderRadius: BorderRadius.circular(20.r),
+                        ),
+                        child: Icon(
+                          isSelected ? item.selectedIcon : item.unselectedIcon,
+                          size: 23.sp,
+                          color: isSelected ? selectedColor : unselectedColor,
+                        ),
                       ),
-                      SizedBox(height: 2.h),
+                      SizedBox(height: 3.h),
                       Text(
                         item.labelKey.tr(),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: TextStyles.blackBold14.copyWith(
-                          fontSize: 11.sp,
+                        style: TextStyles.darkRegular12.copyWith(
+                          fontSize: 10.sp,
                           color: isSelected ? selectedColor : unselectedColor,
                           fontWeight: isSelected
                               ? FontWeight.w700

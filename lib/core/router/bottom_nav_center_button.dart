@@ -1,5 +1,8 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:waffar/core/style/app_colors.dart';
+import 'package:waffar/core/theme/text_styles.dart';
 
 class BottomNavCenterButton extends StatefulWidget {
   final IconData icon;
@@ -24,7 +27,7 @@ class _BottomNavCenterButtonState extends State<BottomNavCenterButton> {
   Widget build(BuildContext context) {
     return Expanded(
       child: Transform.translate(
-        offset: const Offset(0, -14),
+        offset: const Offset(0, -10),
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTapDown: (_) => setState(() => _isPressed = true),
@@ -34,22 +37,41 @@ class _BottomNavCenterButtonState extends State<BottomNavCenterButton> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              AnimatedContainer(
+              AnimatedScale(
+                scale: _isPressed ? 0.94 : 1,
                 duration: const Duration(milliseconds: 150),
-                width: 40,
-                height: 40,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: _isPressed ? AppColors.primaryColor : Colors.transparent,
-                  border: Border.all(
-                    color: _isPressed ? AppColors.primaryColor : Colors.grey.shade400,
-                    width: 1.5,
+                child: Container(
+                  width: 46.w,
+                  height: 46.w,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    gradient: LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: [
+                        AppColors.primaryColor,
+                        AppColors.primaryDarkColor,
+                      ],
+                    ),
+                    boxShadow: [
+                      BoxShadow(
+                        color: AppColors.primaryColor.withValues(alpha: 0.28),
+                        blurRadius: 12,
+                        offset: const Offset(0, 5),
+                      ),
+                    ],
                   ),
+                  child: Icon(widget.icon, color: Colors.white, size: 22.sp),
                 ),
-                child: Icon(
-                  widget.icon,
-                  color: _isPressed ? Colors.white : Colors.grey.shade400,
-                  size: 20,
+              ),
+              SizedBox(height: 2.h),
+              Text(
+                widget.labelKey.tr(),
+                maxLines: 1,
+                style: TextStyles.darkRegular12.copyWith(
+                  color: AppColors.primaryColor,
+                  fontSize: 10.sp,
+                  fontWeight: FontWeight.w700,
                 ),
               ),
             ],
@@ -59,4 +81,3 @@ class _BottomNavCenterButtonState extends State<BottomNavCenterButton> {
     );
   }
 }
-

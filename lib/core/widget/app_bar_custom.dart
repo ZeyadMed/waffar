@@ -1,4 +1,3 @@
-import 'package:easy_localization/easy_localization.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:waffar/core/helper/helper.dart';
@@ -14,7 +13,13 @@ class AppBarCustom extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: AppColors.primaryColor,
+      decoration: const BoxDecoration(
+        gradient: LinearGradient(
+          begin: AlignmentDirectional.centerStart,
+          end: AlignmentDirectional.centerEnd,
+          colors: [AppColors.primaryColor, AppColors.primaryDarkColor],
+        ),
+      ),
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
@@ -36,7 +41,7 @@ class AppBarCustom extends StatelessWidget {
           const Gap(10),
           Expanded(
             child: Customtextfield(
-              hintText: 'whatـareـyouـlookingـfor'.tr(),
+              hintText: 'cart_search_hint',
               textEditingController: TextEditingController(),
               suffix: const Padding(
                 padding: EdgeInsetsDirectional.only(end: 8),

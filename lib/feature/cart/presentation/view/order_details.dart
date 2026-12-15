@@ -17,7 +17,6 @@ class OrderDetailsScreen extends StatelessWidget {
     const orderDate = '29 مايو 2026 - 10:30 م';
 
     return Scaffold(
-      backgroundColor: Colors.grey.shade100,
       body: SafeArea(
         child: CustomScrollView(
           slivers: [

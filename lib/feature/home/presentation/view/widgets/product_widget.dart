@@ -27,16 +27,16 @@ class ProductWidget extends StatelessWidget {
       child: SizedBox(
         width: 170,
         child: Container(
-          padding: const EdgeInsets.all(10),
+          padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
             color: Colors.white,
-            borderRadius: BorderRadius.circular(10),
-            border: Border.all(color: Colors.grey.shade300),
+            borderRadius: BorderRadius.circular(18),
+            border: Border.all(color: AppColors.borderColor),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withValues(alpha: .3),
-                blurRadius: 5,
-                offset: const Offset(0, 2),
+                color: AppColors.darkTextColor.withValues(alpha: 0.07),
+                blurRadius: 14,
+                offset: const Offset(0, 5),
               ),
             ],
           ),
@@ -47,23 +47,19 @@ class ProductWidget extends StatelessWidget {
                 alignment: Alignment.topLeft,
                 child: Container(
                   padding: const EdgeInsets.symmetric(
-                    horizontal: 4,
-                    vertical: 3,
+                    horizontal: 8,
+                    vertical: 4,
                   ),
                   decoration: BoxDecoration(
-                    color: const Color(0xffFFEEEE),
-                    borderRadius: BorderRadius.circular(4),
-                    border: Border.all(
-                      color: const Color(0xffC91B1B),
-                      width: .5,
-                    ),
+                    color: AppColors.highlightColor,
+                    borderRadius: BorderRadius.circular(20),
                   ),
                   child: Text(
                     'discount_17'.tr(),
                     style: TextStyle(
-                      color: const Color(0xffC91B1B),
+                      color: AppColors.primaryDarkColor,
                       fontSize: 10.sp,
-                      fontWeight: FontWeight.w600,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
                 ),
@@ -71,8 +67,8 @@ class ProductWidget extends StatelessWidget {
               Center(
                 child: FlexibleImage(
                   source: image,
-                  width: 120,
-                  height: 120,
+                  width: 118,
+                  height: 118,
                   fit: BoxFit.contain,
                 ),
               ),
@@ -83,7 +79,7 @@ class ProductWidget extends StatelessWidget {
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyles.blackBold14.copyWith(
-                  fontSize: 17.sp,
+                  fontSize: 15.sp,
                   fontWeight: FontWeight.w600,
                   height: 1.2,
                 ),
@@ -99,7 +95,7 @@ class ProductWidget extends StatelessWidget {
                         price,
                         style: TextStyles.blackBold14.copyWith(
                           color: Colors.black,
-                          fontSize: 22.sp,
+                          fontSize: 18.sp,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
@@ -117,10 +113,17 @@ class ProductWidget extends StatelessWidget {
                       ],
                     ],
                   ),
-                  Icon(
-                    Icons.favorite_border,
-                    color: AppColors.primaryColor,
-                    size: 24,
+                  Container(
+                    padding: const EdgeInsets.all(7),
+                    decoration: BoxDecoration(
+                      color: AppColors.homeBGColor,
+                      shape: BoxShape.circle,
+                    ),
+                    child: Icon(
+                      Icons.favorite_border,
+                      color: AppColors.primaryColor,
+                      size: 18,
+                    ),
                   ),
                 ],
               ),

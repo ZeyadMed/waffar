@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:waffar/core/common_widget/label.dart';
+import 'package:waffar/core/style/app_colors.dart';
 import 'package:waffar/core/theme/text_styles.dart';
 
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
@@ -27,9 +28,9 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
         text: title ?? "Not Found".tr(),
         style: titleStyle ?? TextStyles.darkBold20,
       ),
-      backgroundColor: backgroundColor ?? Colors.white,
-      forceMaterialTransparency: true,
+      backgroundColor: backgroundColor ?? AppColors.whiteColor,
       elevation: 0,
+      shape: const Border(bottom: BorderSide(color: AppColors.borderColor)),
       centerTitle: true,
       bottom: bottom,
       actions: actions,

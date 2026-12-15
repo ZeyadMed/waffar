@@ -15,7 +15,15 @@ class ProfileCardWidget extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: AppColors.borderColor),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.darkTextColor.withValues(alpha: 0.06),
+            blurRadius: 16,
+            offset: const Offset(0, 5),
+          ),
+        ],
       ),
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
       child: Column(
@@ -44,7 +52,7 @@ class ProfileCardWidget extends StatelessWidget {
           const Gap(8),
           CircleAvatar(
             radius: 40,
-            backgroundColor: AppColors.primaryColor.withValues(alpha: 0.15),
+            backgroundColor: AppColors.homeBGColor,
             child: const Icon(
               Icons.person,
               size: 50,
@@ -56,8 +64,8 @@ class ProfileCardWidget extends StatelessWidget {
             width: double.infinity,
             padding: const EdgeInsets.symmetric(vertical: 10),
             decoration: BoxDecoration(
-              color: Colors.grey.shade100,
-              borderRadius: BorderRadius.circular(8),
+              color: AppColors.brandBgColor,
+              borderRadius: BorderRadius.circular(14),
             ),
             child: Column(
               children: [
